@@ -1,4 +1,5 @@
-﻿
+//  nvcc -o kernel_collatz kernel_collatz.cu
+
 #include "cuda_runtime.h"
 #include "device_launch_parameters.h"
 
@@ -52,7 +53,7 @@ __global__ void CollatzCudaKernel(unsigned long long* _input, unsigned long long
     _output[threadIndex] = max;
 }
 
-void singleGPUSearch() {
+void singleGPUSearch(int cores) {
     int deviceCount = 0;
     int dualDevice = 0;
     cudaGetDeviceCount(&deviceCount);
@@ -64,7 +65,7 @@ void singleGPUSearch() {
     const int dev0 = 0;
     const int dev1 = 1;
 
-    int cores = 16384;// (argc > 1) ? atoi(argv[1]) : 5120; // get command
+    //int cores = 16384;// (argc > 1) ? atoi(argv[1]) : 5120; // get command
     // exited with code -1073741571 any higher
     // VRAM related - cannot exceed 32k threads for dual 12g RTX-3500 - check 4090
     const int threads = 32768;// 7168 * 7;// 7168 * 4;// 32768 - (1536);// 32768 - 1536;// 7168 * 4;
@@ -164,7 +165,7 @@ void singleGPUSearch() {
     return;
 }
 
-void dualGPUSearch() {
+void dualGPUSearch(int cores) {
     int deviceCount = 0;
     int dualDevice = 0;
     cudaGetDeviceCount(&deviceCount);
@@ -176,7 +177,7 @@ void dualGPUSearch() {
     const int dev0 = 0;
     const int dev1 = 1;
 
-    int cores = 5120;// (argc > 1) ? atoi(argv[1]) : 5120; // get command
+    //int cores = 5120;// (argc > 1) ? atoi(argv[1]) : 5120; // get command
     // exited with code -1073741571 any higher
     // VRAM related - cannot exceed 32k threads for dual 12g RTX-3500 - check 4090
     const int threads = 16384;// 7168 * 4;// 32768;// 7168 * 7;// 7168 * 4;// 32768 - (1536);// 32768 - 1536;// 7168 * 4;
@@ -335,8 +336,8 @@ void dualGPUSearch() {
 int main(int argc, char* argv[])
 {
     int cores = (argc > 1) ? atoi(argv[1]) : 5120; // get command
-    singleGPUSearch();
-    //dualGPUSearch();
+    singleGPUSearch(cores);
+    //dualGPUSearch(cores);
     return 0;
 }
 
