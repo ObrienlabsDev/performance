@@ -57,7 +57,7 @@ void singleGPUSearch(int cores) {
     int deviceCount = 0;
     int dualDevice = 0;
     cudaGetDeviceCount(&deviceCount);
-    printf("%d CUDA devices found with cores: %d - reallocating", deviceCount, cores);
+    printf("%d CUDA devices found with cores: %d - reallocating\n", deviceCount, cores);
     if (deviceCount > 1) {
         dualDevice = 1;
     }
